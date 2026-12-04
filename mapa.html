@@ -45,7 +45,7 @@ details{margin-top:24px;font-size:13px;color:var(--mut)}
 </div>
 <div class="wrap">
  <div><div class="fig"><svg id="map" viewBox="0 0 600 600" role="img" aria-label="Mapa do Brasil por gasto per capita"></svg></div>
-  <div class="leg"><span id="lmin"></span><span class="bar"></span><span id="lmax"></span><span>· cinza = sem dados</span></div></div>
+  <div class="leg"><span>27º <span id="lmin"></span></span><span class="bar"></span><span>1º <span id="lmax"></span></span><span>· cor pela posição no ranking; cinza = sem dados</span></div></div>
  <div class="rank"><h2>Maiores gastos</h2><ol id="top"></ol><h2>Menores gastos</h2><ol id="bot"></ol></div>
 </div>
 <h2 style="font-size:17px;margin-top:32px">Top 3 e bottom 3 de cada área em <span id="anoT"></span></h2>
@@ -102,9 +102,9 @@ function draw() {
     let d = "", cx=0, cy=0, n=0, big = 0;
     rings(ft).forEach(r => { const pts = r.map(T); d += "M" + pts.map(p => p[0].toFixed(1)+","+p[1].toFixed(1)).join("L") + "Z";
       if (pts.length > big) { big = pts.length; cx = pts.reduce((a,p)=>a+p[0],0)/pts.length; cy = pts.reduce((a,p)=>a+p[1],0)/pts.length; } });
-    const t = v == null ? null : (mx>mn ? (v-mn)/(mx-mn) : .5);
+    const r = L.findIndex(x => x.uf === uf), t = r < 0 ? null : (L.length > 1 ? 1 - r/(L.length-1) : .5); // cor pela posição no ranking
     out += `<path class="uf" d="${d}" fill="${t==null ? css("--na") : mix(t)}" data-uf="${esc(uf)}"/>`;
-    labels += `<text x="${cx.toFixed(1)}" y="${(cy+3).toFixed(1)}" text-anchor="middle" fill="${t!=null && t>.55 ? "#fff" : css("--fg")}">${esc(uf)}</text>`;
+    if (uf === "DF") { cx += 16; } labels += `<text x="${cx.toFixed(1)}" y="${(cy+3).toFixed(1)}" text-anchor="middle" fill="${t!=null && t>.55 && uf!=="DF" ? "#fff" : css("--fg")}">${esc(uf)}</text>`;
   });
   $("map").innerHTML = out + labels;
   const tip = $("tip");
