@@ -53,12 +53,16 @@ def extrair(items):
     return out
 
 
-def baixar_ano(ano):
+def baixar_itens(ano, ente=ID_ENTE_SP):
     q = urllib.parse.urlencode({
         "an_exercicio": ano, "nr_periodo": 6, "co_tipo_demonstrativo": "RREO",
-        "no_anexo": "RREO-Anexo 02", "co_esfera": "E", "id_ente": ID_ENTE_SP,
+        "no_anexo": "RREO-Anexo 02", "co_esfera": "E", "id_ente": ente,
     })
-    return extrair(get_json(f"{SICONFI}?{q}").get("items", []))
+    return get_json(f"{SICONFI}?{q}").get("items", [])
+
+
+def baixar_ano(ano, ente=ID_ENTE_SP):
+    return extrair(baixar_itens(ano, ente))
 
 
 def ipca_anual():
