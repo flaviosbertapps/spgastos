@@ -1,0 +1,232 @@
+{
+ "fonte": "SICONFI/Tesouro Nacional — RREO Anexo 02, 6º bimestre, Estado de SP",
+ "atualizado_em": "2026-12-04",
+ "ipca_base": 2025,
+ "funcoes": {
+  "saude": "Saúde",
+  "educacao": "Educação",
+  "seguranca": "Segurança Pública"
+ },
+ "anos": {
+  "2015": {
+   "seguranca": {
+    "dotacao": 11614810893.0,
+    "empenhado": 11262387612.0,
+    "liquidado": 11197084726.14,
+    "liquidado_real": 18449091854.65
+   },
+   "saude": {
+    "dotacao": 22200107178.8,
+    "empenhado": 21400097764.63,
+    "liquidado": 20859292144.48,
+    "liquidado_real": 34369213613.08
+   },
+   "educacao": {
+    "dotacao": 33416760339.19,
+    "empenhado": 32149540478.37,
+    "liquidado": 31413068895.53,
+    "liquidado_real": 51758346718.32
+   }
+  },
+  "2016": {
+   "seguranca": {
+    "dotacao": 11555878510.0,
+    "empenhado": 10994457386.17,
+    "liquidado": 10930825568.65,
+    "liquidado_real": 16944881367.13
+   },
+   "saude": {
+    "dotacao": 22979886065.67,
+    "empenhado": 21907886747.11,
+    "liquidado": 21567188258.0,
+    "liquidado_real": 33433288653.18
+   },
+   "educacao": {
+    "dotacao": 32768273093.97,
+    "empenhado": 31579205074.34,
+    "liquidado": 31142629144.42,
+    "liquidado_real": 48277063154.87
+   }
+  },
+  "2017": {
+   "seguranca": {
+    "dotacao": 11926355381.0,
+    "empenhado": 11563180311.22,
+    "liquidado": 11473029302.61,
+    "liquidado_real": 17276211017.94
+   },
+   "saude": {
+    "dotacao": 23773193265.28,
+    "empenhado": 23204976866.46,
+    "liquidado": 22590173511.62,
+    "liquidado_real": 34016526431.24
+   },
+   "educacao": {
+    "dotacao": 33070307176.87,
+    "empenhado": 32518409486.94,
+    "liquidado": 32012628418.03,
+    "liquidado_real": 48204960451.29
+   }
+  },
+  "2018": {
+   "seguranca": {
+    "dotacao": 11884380402.0,
+    "empenhado": 11450839792.24,
+    "liquidado": 11325847798.33,
+    "liquidado_real": 16438868638.66
+   },
+   "saude": {
+    "dotacao": 24511797699.77,
+    "empenhado": 24158817080.62,
+    "liquidado": 23570415839.82,
+    "liquidado_real": 34211211085.37
+   },
+   "educacao": {
+    "dotacao": 34089980081.23,
+    "empenhado": 33481869080.27,
+    "liquidado": 32720666189.49,
+    "liquidado_real": 47492315174.67
+   }
+  },
+  "2019": {
+   "seguranca": {
+    "dotacao": 12407053288.0,
+    "empenhado": 11938526203.71,
+    "liquidado": 11800303005.15,
+    "liquidado_real": 16420444360.26
+   },
+   "saude": {
+    "dotacao": 25778087033.72,
+    "empenhado": 25041212146.94,
+    "liquidado": 24605184306.97,
+    "liquidado_real": 34238786894.72
+   },
+   "educacao": {
+    "dotacao": 36253793143.76,
+    "empenhado": 35231204906.9,
+    "liquidado": 33754394141.02,
+    "liquidado_real": 46970162602.17
+   }
+  },
+  "2020": {
+   "seguranca": {
+    "dotacao": 13508289885.0,
+    "empenhado": 13274397898.81,
+    "liquidado": 13274397898.81,
+    "liquidado_real": 17673323349.87
+   },
+   "saude": {
+    "dotacao": 29721623319.0,
+    "empenhado": 28273223642.12,
+    "liquidado": 27188030204.61,
+    "liquidado_real": 36197713275.95
+   },
+   "educacao": {
+    "dotacao": 36606183683.21,
+    "empenhado": 34695721078.14,
+    "liquidado": 32469572689.54,
+    "liquidado_real": 43229475381.75
+   }
+  },
+  "2021": {
+   "seguranca": {
+    "dotacao": 14139139449.0,
+    "empenhado": 13842899732.14,
+    "liquidado": 12616229094.01,
+    "liquidado_real": 15261572617.36
+   },
+   "saude": {
+    "dotacao": 31714053584.21,
+    "empenhado": 29675416283.37,
+    "liquidado": 28029891483.6,
+    "liquidado_real": 33907138269.76
+   },
+   "educacao": {
+    "dotacao": 46066068251.43,
+    "empenhado": 44522786096.13,
+    "liquidado": 41001479920.49,
+    "liquidado_real": 49598581205.43
+   }
+  },
+  "2022": {
+   "seguranca": {
+    "dotacao": 15031999684.0,
+    "empenhado": 14840589983.94,
+    "liquidado": 13914347576.37,
+    "liquidado_real": 15911426866.79
+   },
+   "saude": {
+    "dotacao": 33343459503.0,
+    "empenhado": 32397924691.9,
+    "liquidado": 30899360400.81,
+    "liquidado_real": 35334241188.78
+   },
+   "educacao": {
+    "dotacao": 53579508950.41,
+    "empenhado": 51938665376.71,
+    "liquidado": 48252422140.27,
+    "liquidado_real": 55177929242.91
+   }
+  },
+  "2023": {
+   "seguranca": {
+    "dotacao": 15928528531.0,
+    "empenhado": 15646412782.01,
+    "liquidado": 15168498886.5,
+    "liquidado_real": 16579428018.84
+   },
+   "saude": {
+    "dotacao": 34440456646.92,
+    "empenhado": 33318440671.6,
+    "liquidado": 31878958673.73,
+    "liquidado_real": 34844245604.09
+   },
+   "educacao": {
+    "dotacao": 60972699466.4,
+    "empenhado": 57659437708.04,
+    "liquidado": 55354510932.01,
+    "liquidado_real": 60503424655.42
+   }
+  },
+  "2024": {
+   "seguranca": {
+    "dotacao": 16989251493.0,
+    "empenhado": 16664152148.22,
+    "liquidado": 16336935192.76,
+    "liquidado_real": 17033604990.99
+   },
+   "saude": {
+    "dotacao": 42709774386.02,
+    "empenhado": 40427023538.54,
+    "liquidado": 38210930708.85,
+    "liquidado_real": 39840391869.89
+   },
+   "educacao": {
+    "dotacao": 70726706684.11,
+    "empenhado": 67871152627.31,
+    "liquidado": 64967534322.14,
+    "liquidado_real": 67738000048.64
+   }
+  },
+  "2025": {
+   "seguranca": {
+    "dotacao": 18849284013.0,
+    "empenhado": 18377269473.16,
+    "liquidado": 17697921882.41,
+    "liquidado_real": 17697921882.41
+   },
+   "saude": {
+    "dotacao": 45582984212.44,
+    "empenhado": 44215007472.1,
+    "liquidado": 42153192468.94,
+    "liquidado_real": 42153192468.94
+   },
+   "educacao": {
+    "dotacao": 75526225885.39,
+    "empenhado": 71636064726.89,
+    "liquidado": 69278015667.13,
+    "liquidado_real": 69278015667.13
+   }
+  }
+ }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gastos do Estado de SP — Saúde, Educação e Segurança</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--mut:#6e6e73;--grid:#e5e5ea;--c1:#2a6fdb;--c2:#e07a1f;--c3:#2e9d6a}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--fg:#f2f2f4;--mut:#9a9aa0;--grid:#2c2c30;--c1:#6ea0ff;--c2:#ffa25a;--c3:#52c48f}}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:900px;margin:auto;padding:24px 16px}
+h1{font-size:22px;margin:0 0 4px}.mut{color:var(--mut);font-size:13px}
+.ctl{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+.ctl label{display:flex;gap:6px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.tile{border:1px solid var(--grid);border-radius:10px;padding:12px}
+.tile b{display:block;font-size:22px}.tile .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+svg{width:100%;height:auto;overflow:visible}svg text{fill:var(--mut);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:16px}
+td,th{padding:4px 8px;border-bottom:1px solid var(--grid);text-align:right}th:first-child,td:first-child{text-align:left}
+#tip{position:fixed;pointer-events:none;background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:6px 8px;font-size:12px;display:none}
+</style>
+</head>
+<body><main>
+<nav><a href="mapa.html" style="font-size:13px">Comparar estados no mapa →</a></nav>
+<h1>Gastos do Estado de São Paulo</h1>
+<div class="mut" id="fonte">Carregando…</div>
+<div class="ctl">
+ <label>Valor <select id="medida"></select></label>
+ <label><input type="checkbox" id="real" checked> Corrigido pela inflação (IPCA)</label>
+</div>
+<div class="tiles" id="tiles"></div>
+<svg id="chart" viewBox="0 0 860 340" role="img" aria-label="Evolução anual dos gastos"></svg>
+<table id="tab"></table>
+<p class="mut">Despesa por função, Relatório Resumido de Execução Orçamentária (RREO), Anexo 02, 6º bimestre.
+"Liquidado" = serviço/bem efetivamente entregue; é a melhor medida do que foi de fato gasto.</p>
+</main><div id="tip"></div>
+<script>
+const COR = {saude:"--c1", educacao:"--c2", seguranca:"--c3"};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const bi = v => v == null ? "—" : "R$ " + (v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1}) + " bi";
+let D;
+fetch("data/gastos.json").then(r => { if(!r.ok) throw 0; return r.json(); }).then(d => {
+  D = d;
+  const temReal = d.ipca_base != null;
+  document.getElementById("real").disabled = !temReal;
+  document.getElementById("real").checked = temReal;
+  document.getElementById("medida").innerHTML =
+    [["liquidado","Liquidado"],["empenhado","Empenhado"],["dotacao","Orçado (dotação atualizada)"]]
+    .map(([v,t]) => `<option value="${v}">${t}</option>`).join("");
+  document.getElementById("fonte").textContent =
+    `Fonte: ${d.fonte}. Atualizado em ${d.atualizado_em}.` + (temReal ? ` Valores reais em R$ de ${d.ipca_base}.` : "");
+  ["medida","real"].forEach(id => document.getElementById(id).onchange = draw);
+  draw();
+}).catch(() => {
+  document.getElementById("fonte").textContent = "Sem dados. Rode: python3 scripts/baixar_dados.py";
+});
+
+function serie(f) {
+  const m = document.getElementById("medida").value;
+  const real = document.getElementById("real").checked && m === "liquidado";
+  document.getElementById("real").parentElement.style.opacity = m === "liquidado" ? 1 : .4;
+  return Object.entries(D.anos).map(([a, v]) => [+a, v[f]?.[real ? "liquidado_real" : m] ?? null]);
+}
+
+function draw() {
+  const fs = Object.keys(D.funcoes), S = Object.fromEntries(fs.map(f => [f, serie(f)]));
+  const anos = S[fs[0]].map(p => p[0]);
+  const max = Math.max(...fs.flatMap(f => S[f].map(p => p[1] || 0))) * 1.1;
+  const W=860,H=340,L=60,R=110,T=24,B=30;
+  const x = a => L + (anos.length < 2 ? 0 : (a - anos[0]) / (anos.at(-1) - anos[0]) * (W-L-R));
+  const y = v => H - B - v / max * (H-T-B);
+  let s = "";
+  for (let i = 0; i <= 4; i++) { const v = max*i/4;
+    s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${css("--grid")}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${(v/1e9).toFixed(0)}</text>`; }
+  s += `<text x="${L-6}" y="${T-2}" text-anchor="end">R$ bi</text>`;
+  anos.forEach(a => s += `<text x="${x(a)}" y="${H-8}" text-anchor="middle">${a}</text>`);
+  fs.forEach(f => {
+    const pts = S[f].filter(p => p[1] != null), c = css(COR[f]);
+    s += `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${pts.map(p => x(p[0])+","+y(p[1])).join(" ")}"/>`;
+    pts.forEach(p => s += `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="${c}" data-t="${D.funcoes[f]} ${p[0]}: ${bi(p[1])}"/>`);
+    const u = pts.at(-1); if (u) s += `<text x="${x(u[0])+8}" y="${y(u[1])+4}" style="fill:${c}">${D.funcoes[f]}</text>`;
+  });
+  const svg = document.getElementById("chart"); svg.innerHTML = s;
+  const tip = document.getElementById("tip");
+  svg.querySelectorAll("circle").forEach(c => {
+    c.onmouseenter = e => { tip.textContent = c.dataset.t; tip.style.display = "block"; };
+    c.onmousemove = e => { tip.style.left = e.clientX+12+"px"; tip.style.top = e.clientY+12+"px"; };
+    c.onmouseleave = () => tip.style.display = "none";
+  });
+  document.getElementById("tiles").innerHTML = fs.map(f => {
+    const p = S[f].filter(p => p[1] != null), u = p.at(-1), pr = p[0];
+    const v = u && pr && pr[1] ? ((u[1]/pr[1]-1)*100).toFixed(0) : null;
+    return `<div class="tile"><span class="sw" style="background:${css(COR[f])}"></span>${D.funcoes[f]} ${u?.[0] ?? ""}<b>${bi(u?.[1])}</b>
+      <span class="mut">${v == null ? "" : (v >= 0 ? "+" : "") + v + "% desde " + pr[0]}</span></div>`;
+  }).join("");
+  document.getElementById("tab").innerHTML = `<tr><th>Ano</th>${fs.map(f => `<th>${D.funcoes[f]}</th>`).join("")}</tr>` +
+    anos.map((a, i) => `<tr><td>${a}</td>${fs.map(f => `<td>${bi(S[f][i][1])}</td>`).join("")}</tr>`).join("");
+}
+</script>
+</body></html>
